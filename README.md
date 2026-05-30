@@ -37,7 +37,7 @@ Open the extension, click **Settings**, then set:
 - Start Ollama locally
 - **API Key**: `ollama`
 - **Base URL**: `http://localhost:11434/v1`
-- **Model**: your local model, for example `llama3.2`
+- **Model**: your local model
 
 ## Use
 
