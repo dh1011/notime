@@ -1,0 +1,21 @@
+# Extension packaging
+*.zip
+*.xpi
+web-ext-artifacts/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local

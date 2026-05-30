@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No Time</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>No Time</h1>
+    </header>
+
+    <main id="content">
+      <!-- Initial state -->
+      <div id="initialState" class="state active">
+        <button id="summarizeBtn" class="primary-btn">
+          Summarize This Page
+        </button>
+      </div>
+
+      <!-- Loading state -->
+      <div id="loadingState" class="state">
+        <div class="spinner"></div>
+        <p>Generating summary...</p>
+      </div>
+
+      <!-- Success state -->
+      <div id="successState" class="state">
+        <div class="summary-box">
+          <p id="summaryText" class="summary-text"></p>
+        </div>
+
+        <div id="truncationWarning" class="warning hidden">
+          Content was truncated due to length
+        </div>
+
+        <button id="summarizeAgainBtn" class="secondary-btn">
+          Summarize Again
+        </button>
+      </div>
+
+      <!-- Error state -->
+      <div id="errorState" class="state">
+        <div class="error-box">
+          <p id="errorText" class="error-text"></p>
+        </div>
+
+        <button id="retryBtn" class="secondary-btn">
+          Try Again
+        </button>
+      </div>
+    </main>
+
+    <footer>
+      <a href="#" id="settingsLink">Settings</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
