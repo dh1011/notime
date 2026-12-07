@@ -23,7 +23,7 @@ Open the extension, click **Settings**, then set:
 
 - **API Key**: your OpenAI API key
 - **Base URL**: `https://api.openai.com/v1`
-- **Model**: `gpt-5-mini`
+- **Model**: `gpt-6-luna`
 
 ### [llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 

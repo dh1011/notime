@@ -24,23 +24,6 @@ function truncateContent(text, maxChars) {
   };
 }
 
-// Default configuration
-const DEFAULT_CONFIG = {
-  apiKey: '',
-  baseUrl: 'https://api.openai.com/v1',
-  model: 'gpt-5-mini', // Updated to support newer models
-  maxChars: 30000
-};
-
-/**
- * Get stored configuration
- * @returns {Promise<Object>} Configuration object
- */
-async function getConfig() {
-  const result = await browser.storage.sync.get(DEFAULT_CONFIG);
-  return result;
-}
-
 async function getSummaryCacheKey(url) {
   const encodedUrl = new TextEncoder().encode(url);
   const digest = await crypto.subtle.digest('SHA-256', encodedUrl);
@@ -70,7 +53,8 @@ async function callSummaryAPI(content, config) {
       'Authorization': `Bearer ${apiKey}`
     },
     body: JSON.stringify({
-      model: model,
+      model,
+      ...getReasoningOptions(baseUrl, model),
       instructions: 'Summarize the following webpage in one clear sentence. Be concise and capture the main point.',
       input: content,
       max_output_tokens: 1000
