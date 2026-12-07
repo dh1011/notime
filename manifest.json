@@ -32,6 +32,7 @@
   },
   "background": {
     "scripts": [
+      "lib/config.js",
       "background.js"
     ]
   },

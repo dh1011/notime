@@ -33,12 +33,7 @@ function showMessage(text, type = 'info') {
  */
 async function loadSettings() {
   try {
-    const settings = await browser.storage.sync.get({
-      apiKey: '',
-      baseUrl: 'https://api.openai.com/v1',
-      model: 'gpt-5-mini',
-      maxChars: 30000
-    });
+    const settings = await getConfig();
 
     apiKeyInput.value = settings.apiKey;
     baseUrlInput.value = settings.baseUrl;
@@ -125,7 +120,8 @@ async function testConnection() {
         'Authorization': `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: model,
+        model,
+        ...getReasoningOptions(baseUrl, model),
         input: 'Hi',
         max_output_tokens: 200
       })
